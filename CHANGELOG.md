@@ -2,6 +2,13 @@
 
 All notable changes to any2llm are listed here. The project follows [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Changed
+
+- The specification shows how to find a physical PDF page when the printed page number differs (thanks @Sinkleberg, #17).
+- The installation guide explains how to check the optional OCR tools and languages with the sample supplier PDF (thanks @yushuosun, #9).
+
 ## 0.4.1
 
 ### Added
