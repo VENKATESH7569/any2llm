@@ -2,7 +2,7 @@
 
 All notable changes to any2llm are listed here. The project follows [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.5.0
 
 ### Added
 
@@ -16,7 +16,6 @@ All notable changes to any2llm are listed here. The project follows [Semantic Ve
 ### Changed
 
 - A quote whose wording differs from the page now fails, and the exit code is 1. It used to count as confirmed "with small differences", so "may refuse" passed for "may not refuse", and "three months" for "six months". In `--json`, the `close` status counts as `failed`, not `verified`.
-
 - The specification shows how to find a physical PDF page when the printed page number differs (thanks @Sinkleberg, #17).
 - The installation guide explains how to check the optional OCR tools and languages with the sample supplier PDF (thanks @yushuosun, #9).
 

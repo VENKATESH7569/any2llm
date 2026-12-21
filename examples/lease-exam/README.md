@@ -15,7 +15,7 @@ python examples/eval_lease_exam.py ask qwen3:4b-instruct    # the model, with Ol
 
 ## Results, December 2026
 
-| Part | any2llm 0.4.1 | Now |
+| Part | any2llm 0.4.1 | any2llm 0.5.0 |
 | --- | --- | --- |
 | Correct citations accepted | 16 of 16 | 16 of 16 |
 | Altered citations rejected | 10 of 24 | 24 of 24 |

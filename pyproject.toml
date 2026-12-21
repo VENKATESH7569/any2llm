@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "any2llm"
-version = "0.4.1"
+version = "0.5.0"
 description = "Ask a local model about your PDFs, Office files, and EPUBs, and check that every quoted page citation is real"
 readme = {file = "docs/pypi.md", content-type = "text/markdown"}
 requires-python = ">=3.11"
