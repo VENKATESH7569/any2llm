@@ -76,7 +76,8 @@ TOOLS = [
             "Check an answer's citations against the original documents before you show it to the user. Write each "
             "citation as a short quote copied word for word, followed by its source: \"exact words\" [filename, p. N] "
             "(omit \", p. N\" for files without pages). The result marks each citation as found on the cited page, "
-            "found elsewhere (with the right page or file), or not found. Fix or remove failed citations."
+            "worded differently there, found elsewhere (with the right page or file), or not found. Fix or remove "
+            "failed citations."
         ),
         "inputSchema": {
             "type": "object",

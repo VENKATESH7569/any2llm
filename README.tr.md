@@ -88,7 +88,8 @@ Kontrol edilmiş kaynaklar için sohbet değiştirmen gerekmez.
 <summary>Ne eşleşme sayılır?</summary>
 
 - Büyük/küçük harf, satır sonları, tirelenme, kıvrık tırnaklar, tireler ve tablo çizgileri dikkate alınmaz. Alıntının içindeki üç nokta (`…`) aradaki metni atlayabilir.
-- Küçük bir kelime farkı olan uzun bir alıntı *küçük farklarla bulundu* olarak raporlanır. Değişmiş bir sayı, tarih ya da tutar her zaman kontrolden kalır.
+- Tek kelimesi bile değişen alıntı kontrolden kalır: "may refuse", "may not refuse" ifadesini doğrulamaz. Uzun bir alıntı sayfadaki metne yakınsa rapor kelimelerin farklı olduğunu söyler, ikisini karşılaştırabilirsin. Bir sayının parçası da eşleşme sayılmaz: "240 euros", "1,240 euros" ifadesini doğrulamaz.
+- Üç nokta, "değil" gibi önemli bir kelimeyi gizleyebilir. Alıntıda üç nokta varsa sayfayı aç.
 - Kaynaklar köşeli parantez veya normal parantez kullanabilir, birden çok kaynak listeleyebilir (`[a.pdf, s. 2; b.xlsx]`), sayfa aralığı verebilir (`s. 3–5`) ya da başka dillerin sayfa kısaltmalarını kullanabilir (`p. 3`, `стр. 4`, `第3页`).
 - Alıntısı olmayan bir kaynak *kontrol edilecek alıntı yok* olarak listelenir. Kontrol, alıntıların belirtilen yerde olduğunu doğrular. Akıl yürütmeyi ya da hesaplamayı değerlendirmez.
 

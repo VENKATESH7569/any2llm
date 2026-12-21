@@ -126,7 +126,7 @@
     "llm_remote": "Seus documentos serão enviados para {host}. Use um servidor local para mantê-los neste computador.",
     "check_summary": "{verified} de {total} citações correspondem às fontes originais",
     "check_verified": "trecho encontrado onde foi citado",
-    "check_close": "trecho encontrado onde foi citado, com pequenas diferenças",
+    "check_close": "há um texto parecido, mas a redação é diferente; compare com a página",
     "check_other_page": "o trecho está na página {page}, não na página citada",
     "check_other_file": "o trecho está em {file}, não no arquivo citado",
     "check_not_found": "trecho não encontrado nesta fonte",

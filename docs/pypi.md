@@ -12,7 +12,7 @@ any2llm check ./contracts answer.md      # or copy any chat's answer and run: an
 ```
 
 - `any2llm ask` sends the model the full text with physical PDF page numbers, sets the context size for each request, and reads large folders in parts before it combines the quotes.
-- `any2llm check` reports each quote as found where cited, found on another page or in another file, or not found. A changed number never passes.
+- `any2llm check` reports each quote as found where cited, found on another page or in another file, or not found. A changed word or number never passes.
 - A Claude Code plugin (`/plugin install any2llm --marketplace ahmetemreapo/any2llm`) lets Claude check its own citations before it answers.
 - `any2llm mcp ~/Documents` is a local, read-only MCP server with `list_documents`, `read_documents`, and `check_citations` tools.
 - `any2llm ./documents` writes numbered Markdown attachments and a citation prompt for any chat, and `--stdout` pipes one pack into other tools.

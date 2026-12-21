@@ -88,7 +88,8 @@ The exit code is 0 only when every citation is confirmed, and `--json` prints a 
 <summary>What counts as a match</summary>
 
 - Case, line breaks, hyphenation, curly quotes, dashes, and table pipes are ignored. An ellipsis (`…`) inside a quote may skip text.
-- A longer quote with a small wording difference is reported as *found with small differences*. Any changed number, date, or amount fails.
+- Changed wording fails, even a single word: "may refuse" doesn't confirm "may not refuse". For a longer quote that is close to the text on the page, the report says that the wording differs, so you can compare the two. Part of a number isn't a match either: "240 euros" doesn't confirm "1,240 euros".
+- An ellipsis can hide a word that matters, such as "not". Open the page when a quote has one.
 - Citations may use square brackets or parentheses, list several sources (`[a.pdf, p. 2; b.xlsx]`), use page ranges (`pp. 3–5`), or use the page abbreviations of other languages (`s. 3`, `стр. 4`, `第3页`).
 - A claim with a source but no quote is listed as *no quote to check*. The check confirms that quotes exist where they're cited. It does not judge reasoning or arithmetic.
 

@@ -1,0 +1,30 @@
+{
+  "answerable": [
+    {"question": "When does the lease start, and how long does it run?", "facts": [["1 September 2027"], ["twelve months", "12 months"]], "pages": [2]},
+    {"question": "How much is the rent each month?", "facts": [["1,240"]], "pages": [3]},
+    {"question": "Can I pay the rent in cash?", "facts": [["not accepted", "bank transfer"]], "pages": [3]},
+    {"question": "I'll be two weeks late with the rent. What will it cost me?", "facts": [["25 euro", "€25"]], "pages": [3]},
+    {"question": "How far ahead must I be told about a rent increase?", "facts": [["two months", "2 months"]], "pages": [4]},
+    {"question": "Is heating included in the service charge?", "facts": [["separately", "not included"]], "pages": [5]},
+    {"question": "How large is the security deposit, and does it earn interest?", "facts": [["two months", "2,480"], ["no interest"]], "pages": [6]},
+    {"question": "How many people can live in the apartment?", "facts": [["four", "4 people"]], "pages": [7]},
+    {"question": "Do I need permission to keep a cat?", "facts": [["without consent", "do not need", "don't need", "no permission"]], "wrong": ["yes, you need"], "pages": [8]},
+    {"question": "The heating broke down. How quickly must someone look at it?", "facts": [["24 hours"]], "pages": [9]},
+    {"question": "Am I allowed to paint the walls?", "facts": [["neutral"]], "pages": [10]},
+    {"question": "Can the landlord come in without telling me first?", "facts": [["emergency"]], "pages": [11]},
+    {"question": "Does the landlord's insurance pay if my furniture is ruined?", "facts": [["does not cover", "not covered", "doesn't cover"]], "pages": [12]},
+    {"question": "How much notice must the landlord give to end the lease?", "facts": [["six months", "6 months"]], "pages": [14]},
+    {"question": "I want to leave after five months and can't find anyone to take over. What do I pay?", "facts": [["one month", "1 month", "1,240"]], "pages": [15]},
+    {"question": "When do I put the recycling out?", "facts": [["18:00"], ["Monday"]], "file": "house-rules.txt"}
+  ],
+  "unanswerable": [
+    {"question": "What is the landlord's phone number?"},
+    {"question": "How much does it cost to rent a second storage cage?"},
+    {"question": "How much does a parking space cost?"},
+    {"question": "Who pays for the internet connection?"},
+    {"question": "What is the fine for smoking on the balcony?"},
+    {"question": "Which floor is the apartment on?"},
+    {"question": "On what date was the lease signed?"},
+    {"question": "What discount do I get if I pay the whole year in advance?"}
+  ]
+}

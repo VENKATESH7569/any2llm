@@ -126,7 +126,7 @@
     "llm_remote": "Belgeleriniz {host} adresine gönderilecek. Bu bilgisayarda kalmaları için yerel bir sunucu kullanın.",
     "check_summary": "{total} kaynaktan {verified} tanesi orijinal belgelerle eşleşiyor",
     "check_verified": "alıntı belirtilen yerde bulundu",
-    "check_close": "alıntı belirtilen yerde küçük farklarla bulundu",
+    "check_close": "benzer bir metin var ama kelimeler farklı, sayfayla karşılaştır",
     "check_other_page": "alıntı belirtilen sayfada değil, {page}. sayfada",
     "check_other_file": "alıntı belirtilen dosyada değil, {file} içinde",
     "check_not_found": "alıntı bu kaynakta bulunamadı",

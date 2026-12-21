@@ -126,7 +126,7 @@
     "llm_remote": "Vos documents seront envoyés à {host}. Utilisez un serveur local pour les garder sur cet ordinateur.",
     "check_summary": "{verified} citations sur {total} correspondent aux sources d'origine",
     "check_verified": "citation trouvée à l'endroit indiqué",
-    "check_close": "citation trouvée à l'endroit indiqué, avec de petites différences",
+    "check_close": "un texte similaire s'y trouve, mais la formulation diffère ; comparez avec la page",
     "check_other_page": "la citation est à la page {page}, pas à la page indiquée",
     "check_other_file": "la citation est dans {file}, pas dans le fichier indiqué",
     "check_not_found": "citation introuvable dans cette source",
