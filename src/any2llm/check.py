@@ -8,11 +8,11 @@ from pathlib import Path
 
 from . import ocr
 from .citations import (
-    CLOSE,
     FAILED,
     NO_QUOTE,
     OTHER_FILE,
     OTHER_PAGE,
+    PASSED,
     VERIFIED,
     Check,
     Report,
@@ -25,8 +25,8 @@ from .messages import MESSAGES, help_text
 from .sources import load
 from .terminal import display_path
 
-_ICONS = {VERIFIED: "✓", CLOSE: "≈", NO_QUOTE: "?"}
-_STYLES = {VERIFIED: "green", CLOSE: "green", NO_QUOTE: "yellow"}
+_ICONS = {VERIFIED: "✓", NO_QUOTE: "?"}
+_STYLES = {VERIFIED: "green", NO_QUOTE: "yellow"}
 
 
 def describe(check: Check, msg: dict[str, str]) -> str:
@@ -45,7 +45,7 @@ def render(report: Report, msg: dict[str, str]) -> list[tuple[str, str]]:
     """Return (style, line) pairs that summarize a report."""
     if not report.checks:
         return [("bold yellow", f'▲  {msg["check_none"]}')]
-    passed = report.count(VERIFIED, CLOSE)
+    passed = report.count(*PASSED)
     summary = msg["check_summary"].format(verified=passed, total=len(report.checks))
     failed = report.count(*FAILED)
     head_style = "bold green" if report.passed and not report.count(NO_QUOTE) else (
@@ -68,7 +68,7 @@ def as_json(report: Report) -> dict:
     return {
         "passed": report.passed,
         "total": len(report.checks),
-        "verified": report.count(VERIFIED, CLOSE),
+        "verified": report.count(*PASSED),
         "failed": report.count(*FAILED),
         "unchecked": report.count(NO_QUOTE),
         "citations": [

@@ -126,7 +126,7 @@
     "llm_remote": "你的文档将被发送到 {host}。如需让文档留在这台电脑上，请使用本地服务器。",
     "check_summary": "{total} 条引用中有 {verified} 条与原始来源一致",
     "check_verified": "在所注位置找到原文",
-    "check_close": "在所注位置找到原文，但有细微差别",
+    "check_close": "该处有相似内容，但措辞不同，请与原文核对",
     "check_other_page": "原文在第 {page} 页，而不是所注页码",
     "check_other_file": "原文在 {file} 中，而不是所注文件",
     "check_not_found": "在此来源中找不到原文",

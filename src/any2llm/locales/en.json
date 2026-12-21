@@ -126,7 +126,7 @@
     "llm_remote": "Your documents will be sent to {host}. Use a local server to keep them on this computer.",
     "check_summary": "{verified} of {total} citations match the original sources",
     "check_verified": "quote found where cited",
-    "check_close": "quote found where cited, with small differences",
+    "check_close": "similar text is there, but the wording differs; compare it with the page",
     "check_other_page": "quote is on page {page}, not the cited page",
     "check_other_file": "quote is in {file}, not the cited file",
     "check_not_found": "quote not found in this source",

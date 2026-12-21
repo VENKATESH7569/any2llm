@@ -72,12 +72,12 @@ A citation is a group in square brackets or parentheses that holds one or more r
 
 For example, `harbor-report.pdf` starts with a cover and a contents page. Count the cover as physical page 1 and move forward two pages to reach physical page 3, whose printed footer shows `1`. Cite its text as `"Reserve capacity is 18 slots." [harbor-report.pdf, p. 3]`.
 
-The cited name matches an extracted path exactly, then case-insensitively, then by a unique base name or path suffix. Quotes and page text are compared after NFKC normalization, case folding, joining words hyphenated across lines, removing quote marks, turning typographic dashes into hyphens and table pipes, asterisks, underscores, and number signs into spaces, and collapsing whitespace. An ellipsis splits a quote into parts that must appear in order. A quote of at least 16 characters also matches a passage with a similarity ratio of at least 0.86, as long as every number in the quote also appears in the passage.
+The cited name matches an extracted path exactly, then case-insensitively, then by a unique base name or path suffix. Quotes and page text are compared after NFKC normalization, case folding, removing quote marks, turning typographic dashes into hyphens, ignoring hyphens inside words (a hyphen at a line end can be either part of the word or a break) but not between digits and table pipes, asterisks, underscores, and number signs into spaces, and collapsing whitespace. An ellipsis splits a quote into parts that must appear in order. A match can't begin or end inside a number, so `240 euros` doesn't match `1,240 euros`. A quote of at least 16 characters that doesn't match is reported as `close` when a passage at the cited place has a similarity ratio of at least 0.86 and contains every number in the quote.
 
 | Status | Meaning |
 | --- | --- |
 | `verified` | The quote is on a cited page, or anywhere in a file without pages |
-| `close` | A near match on a cited page or in the file |
+| `close` | Similar text is on a cited page or in the file, but the wording differs |
 | `other_page` | The quote is on another page of the cited file, which the report names |
 | `other_file` | The quote is in another file, which the report names with its page |
 | `not_found` | The quote is not in any extracted file |
@@ -85,7 +85,7 @@ The cited name matches an extracted path exactly, then case-insensitively, then 
 | `unknown_source` | No extracted file has this name |
 | `no_quote` | The citation has no quote, so only the file and page were checked |
 
-The report passes when at least one citation is `verified` or `close` and none has a failing status (`other_page`, `other_file`, `not_found`, `page_missing`, or `unknown_source`). The exit status is 0 when it passes, 1 otherwise, and 2 when there is no answer to check. `--json` prints the counts and every citation with its status.
+The report passes when at least one citation is `verified` and none has a failing status (`close`, `other_page`, `other_file`, `not_found`, `page_missing`, or `unknown_source`). The exit status is 0 when it passes, 1 otherwise, and 2 when there is no answer to check. `--json` prints the counts and every citation with its status.
 
 ## Command-line options
 

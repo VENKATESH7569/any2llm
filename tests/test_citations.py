@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -17,6 +18,9 @@ from any2llm.citations import (
     resolve_source,
 )
 from any2llm.parsers import ParsedFile, PdfPage
+from any2llm.sources import load
+
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
 
 OFFER = ParsedFile("PDF", "", (
     PdfPage(1, "Supplier offer\nPrices are valid for 30 days from the offer date."),
@@ -82,6 +86,60 @@ def test_report_passes_only_without_failures():
     bad = check_answer('"Delivery: 14 March 2026" [supplier-offer.pdf, p. 1]', DOCUMENTS)
     assert good.passed and not bad.passed
     assert not check_answer("No citations here.", DOCUMENTS).passed
+
+
+@pytest.mark.parametrize(("quote", "status"), [
+    ("240 euros", NOT_FOUND),
+    ("1,24", NOT_FOUND),
+    ("1 March 2027", NOT_FOUND),
+    ("0.5 percent", NOT_FOUND),
+    ("fee … 5 percent", NOT_FOUND),
+    ("1,240 euros", VERIFIED),
+    ("11 March 2027", VERIFIED),
+    ("is 1,240", VERIFIED),
+    ("fee … 10.5 percent", VERIFIED),
+    # The cut-off "5" in 10.5 doesn't hide the whole number later on.
+    ("5 days", VERIFIED),
+])
+def test_part_of_a_number_is_not_a_match(quote, status):
+    text = "Rent is 1,240 euros from 11 March 2027. The late fee is 10.5 percent after 15 days, or 5 days in June."
+    [result] = check_answer(f'"{quote}" [terms.txt]', {"terms.txt": ParsedFile("Text", text)}).checks
+    assert result.status == status
+
+
+@pytest.mark.parametrize(("quote", "status"), [
+    ("long-term lease", VERIFIED),
+    ("the agreement", VERIFIED),
+    ("10-15 days", VERIFIED),
+    ("30-day period", VERIFIED),
+    ("1015 days", NOT_FOUND),
+    ("between 4.38−4.62 percent", VERIFIED),
+    ("between 4.38− 4.62 percent", VERIFIED),
+])
+def test_hyphens_at_line_ends(quote, status):
+    text = ("A long-\nterm lease. Read the agree-\nment. It takes 10-\n15 days after the 30-\nday period, "
+            "between 4.38−\n4.62 percent.")
+    [result] = check_answer(f'"{quote}" [terms.txt]', {"terms.txt": ParsedFile("Text", text)}).checks
+    assert result.status == status
+
+
+def test_changed_wording_fails_and_shows_the_quote():
+    report = check_answer('"Payment is due within 45 days before delivery" [supplier-offer.pdf, p. 2]', DOCUMENTS)
+    assert [result.status for result in report.checks] == [CLOSE]
+    assert not report.passed
+    lines = [line for _, line in check.render(report, check.MESSAGES["en"])]
+    assert lines[0].startswith("✗  0 of 1")
+    assert any("45 days before delivery" in line for line in lines)
+    assert check.as_json(report)["failed"] == 1 and check.as_json(report)["verified"] == 0
+
+
+@pytest.mark.parametrize("expected", ["valid", "invalid"])
+def test_lease_exam_verdicts(expected):
+    library = load(EXAMPLES / "lease", recursive=False)
+    documents = {path.as_posix(): parsed for path, parsed in library.documents.items()}
+    cases = json.loads((EXAMPLES / "lease-exam" / "citations.json").read_text(encoding="utf-8"))[expected]
+    wrong = [case for case in cases if check_answer(case["answer"], documents).passed != (expected == "valid")]
+    assert not wrong
 
 
 def test_resolve_source_prefers_exact_then_unique_basename():

@@ -43,6 +43,10 @@ The README animation is a real terminal recording of these two runs, made with [
 
 Three public PDFs whose printed page numbers differ from the PDF pages (a Federal Reserve report, the NIST AI Risk Management Framework, and the BERT paper), with five questions each and gold answers. [`eval_hard_docs.py`](eval_hard_docs.py) downloads them and asks your local model. [Documents, questions, and results](hard-docs/).
 
+## Lease exam
+
+40 correct and altered citations that grade the citation check without a model, and 24 questions, 8 of them unanswerable, that grade a local model on the example lease. [`eval_lease_exam.py`](eval_lease_exam.py) runs both. [Rules and results](lease-exam/).
+
 ## Work example: delivery dates
 
 A supplier offer (PDF), a delivery schedule (Excel), and a meeting note (text). [Browse the source files](delivery-dates/).

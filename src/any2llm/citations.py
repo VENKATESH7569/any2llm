@@ -27,8 +27,9 @@ PAGE_MISSING = "page_missing"
 UNKNOWN_SOURCE = "unknown_source"
 NO_QUOTE = "no_quote"
 
-PASSED = (VERIFIED, CLOSE)
-FAILED = (OTHER_PAGE, OTHER_FILE, NOT_FOUND, PAGE_MISSING, UNKNOWN_SOURCE)
+PASSED = (VERIFIED,)
+# One changed word can reverse a clause ("may not" to "may"), so a near match is never a confirmation.
+FAILED = (CLOSE, OTHER_PAGE, OTHER_FILE, NOT_FOUND, PAGE_MISSING, UNKNOWN_SOURCE)
 
 # A parenthesized group can't contain square brackets, so a "(" inside one quote never reaches past a [citation].
 _GROUP = re.compile(r"\[([^\[\]\n]{3,400})\]|\(([^()\[\]\n]{3,400})\)")
@@ -141,8 +142,11 @@ def _quotes(text: str) -> list[str]:
 
 def _normalize(text: str) -> str:
     text = unicodedata.normalize("NFKC", text).replace("­", "")
-    text = re.sub(r"(\w)-\n(\w)", r"\1\2", text)
     text = text.translate(_FOLD).casefold()
+    # At a line end, "long-/term" and "agree-/ment" look the same, so a hyphen inside a word never counts.
+    # Between digits it does: 10-15 is not 1015.
+    text = re.sub(r"(?<=\w)-\s+(?=\w)", "-", text)
+    text = re.sub(r"(?<=[^\W\d])-(?=\w)|(?<=\d)-(?=[^\W\d])", "", text)
     text = re.sub(r"[\"']", "", text)
     return re.sub(r"\s+", " ", text).strip(" .,;:")
 
@@ -151,15 +155,26 @@ def _contains(haystack: str, quote: str) -> bool:
     """Match a normalized quote, allowing ellipses to skip text in between."""
     position = 0
     for segment in (part for part in _ELLIPSIS.split(quote) if part):
-        found = haystack.find(_normalize(segment), position)
+        needle = _normalize(segment)
+        found = haystack.find(needle, position)
+        while found >= 0 and _cuts_number(haystack, found, found + len(needle)):
+            found = haystack.find(needle, found + 1)
         if found < 0:
             return False
-        position = found + len(_normalize(segment))
+        position = found + len(needle)
     return True
 
 
+def _cuts_number(text: str, start: int, end: int) -> bool:
+    """Whether text[start:end] begins or ends inside a number, as "240 euros" does in "1,240 euros"."""
+    return bool(
+        text[start:start + 1].isdigit() and re.search(r"\d[.,]?$", text[max(0, start - 2):start])
+        or text[start:end][-1:].isdigit() and re.match(r"[.,]?\d", text[end:end + 2])
+    )
+
+
 def _close(haystack: str, quote: str) -> bool:
-    """Accept small differences such as a changed word or punctuation in a longer quote."""
+    """Recognize a longer quote whose wording differs slightly from the page, to say so instead of "not found"."""
     needle = _normalize(_ELLIPSIS.sub(" ", quote))
     if len(needle) < 16:
         return False
@@ -172,7 +187,7 @@ def _close(haystack: str, quote: str) -> bool:
         if matcher.real_quick_ratio() >= _CLOSE_RATIO and matcher.quick_ratio() >= _CLOSE_RATIO and (
             matcher.ratio() >= _CLOSE_RATIO
         ) and not numbers - Counter(_NUMBER.findall(window)):
-            # A changed number, date, or amount is never a small difference.
+            # With a changed figure, the passage may be a different one, so the quote counts as not found.
             return True
     return False
 

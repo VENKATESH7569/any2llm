@@ -4,7 +4,18 @@ All notable changes to any2llm are listed here. The project follows [Semantic Ve
 
 ## Unreleased
 
+### Added
+
+- A lease exam (`examples/eval_lease_exam.py`): 40 correct and altered citations that grade `any2llm check` without a model, and 24 questions that grade a local model, three trials each.
+
+### Fixed
+
+- `any2llm check` no longer confirms part of a number. "240 euros" matched a page that says "1,240 euros".
+- A quote with a hyphenated word or a number range that the page splits across lines, such as "long-term" or "10-15", is found.
+
 ### Changed
+
+- A quote whose wording differs from the page now fails, and the exit code is 1. It used to count as confirmed "with small differences", so "may refuse" passed for "may not refuse", and "three months" for "six months". In `--json`, the `close` status counts as `failed`, not `verified`.
 
 - The specification shows how to find a physical PDF page when the printed page number differs (thanks @Sinkleberg, #17).
 - The installation guide explains how to check the optional OCR tools and languages with the sample supplier PDF (thanks @yushuosun, #9).
