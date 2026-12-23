@@ -199,6 +199,33 @@ Full reference: [docs/SPEC.md](docs/SPEC.md#command-line-options)
 
 Charts, images, and page layout aren't extracted. Check the original when an answer depends on a visual.
 
+### What happens to Excel formulas and hidden sheets?
+
+Suppose a workbook has a visible sheet called `Orders` and a hidden sheet called `Notes`.
+On `Orders`, enter these two rows starting at A1. Recalculate and save the workbook.
+
+| Item | Units | Price | Total |
+| --- | --- | --- | --- |
+| Notebook | 3 | 12 | `=B2*C2` |
+
+The extracted text includes the literal values, the saved result and the formula:
+
+```text
+## Orders
+
+| Item | Units | Price | Total |
+| --- | --- | --- | --- |
+| Notebook | 3 | 12 | 36 (=B2*C2) |
+
+Skipped hidden sheets (Notes).
+```
+
+The hidden sheet's name appears in the notice. Its cells are omitted.
+The number before the formula is the workbook's cached result. any2llm does not
+recalculate it. If the price changed from 10 to 12 without recalculation, the
+same row could still show `30 (=B2*C2)`. Recalculate in Excel, save and extract
+again before relying on the total.
+
 ## Privacy, limits, and OCR
 
 - Privacy: extraction, OCR, local models, and the check all run on your computer. tiktoken may download its vocabulary on first use; if that takes more than 10 seconds, token counts are estimated, and `ANY2LLM_TOKENIZER_TIMEOUT=0` skips the download. Common credential files (`*.pem`, `id_rsa`, `credentials*`, …) are skipped, and likely secrets in extracted text are flagged but left in the output, so **review it before uploading it to a cloud chat**. See the [security policy](SECURITY.md).
